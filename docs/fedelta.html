@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Carta punti e premi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F1EB;--ink:#1A1A1A;--rose:#B4897C;--line:#E0D4C8;--card:#fff;--ok:#2e7d4f;--err:#b3362b}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1a18;--ink:#f1e9e2;--line:#43392f;--card:#27221f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-size:18px;line-height:1.45}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:8px 0 4px}
+.lead{margin:0 0 14px;opacity:.85}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.step h2{margin:0 0 12px;font-size:20px}
+.step h2 .num{display:inline-block;background:var(--rose);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;margin-right:8px;font-size:17px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+.hint{font-weight:300;font-size:15px;opacity:.75}
+input[type=text],input[type=date],select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:16px 22px;cursor:pointer;background:var(--ink);color:var(--bg);width:100%}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;margin-top:10px}
+.btn.small{width:auto;padding:9px 14px;font-size:15px;margin:0}
+.btn[disabled]{opacity:.5;cursor:wait}
+.msg{margin:14px 0;padding:14px;border-radius:10px;display:none;font-weight:500;white-space:pre-line}
+.msg.ok{display:block;background:rgba(46,125,79,.12);color:var(--ok)}
+.msg.err{display:block;background:rgba(179,54,43,.12);color:var(--err)}
+.msg.wait{display:block;background:rgba(180,137,124,.15)}
+textarea{resize:vertical;min-height:74px}
+label.inline{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;cursor:pointer}
+label.inline input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--rose)}
+label.inline .hint{display:block}
+.stato{display:flex;gap:10px;align-items:center;border-radius:12px;padding:12px 16px;margin:0 0 6px;font-weight:500;border:1px solid var(--line);background:var(--card)}
+.stato i{width:12px;height:12px;border-radius:50%;background:var(--err);flex:none}
+.stato.on i{background:var(--ok)}
+/* ---- la formula: una frase da completare ---- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:23px;font-weight:500;background:var(--bg);border:2px solid var(--rose);border-radius:14px;padding:18px}
+.formula input{width:96px;text-align:center;font-size:26px;font-weight:600;padding:8px;background:var(--card)}
+.formula .pt{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+@media(max-width:430px){.head .go span{display:none}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:99px;background:transparent;color:inherit;padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.es{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.es div{border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:15px}
+.es b{display:block;font-size:21px}
+@media(max-width:520px){.es{grid-template-columns:1fr 1fr}.formula{font-size:20px}}
+/* ---- premi ---- */
+.ed{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--bg);overflow:hidden}
+.ed.changed{border-color:var(--rose);box-shadow:0 0 0 2px rgba(180,137,124,.25)}
+.ed>button.head{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px;cursor:pointer}
+.ed>button.head:focus-visible{outline:2px solid var(--rose);outline-offset:-2px;border-radius:12px}
+.ph{width:60px;height:60px;border-radius:9px;object-fit:cover;flex:none;background:#1b1712;color:#C9A25C;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid var(--line)}
+.head .t{flex:1;min-width:0}.head .t b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.head .t span{font-size:15px;opacity:.75}
+.head .go{font-size:15px;opacity:.75;white-space:nowrap}
+.ed.off .ph,.ed.off .t{opacity:.5}
+.body{padding:2px 14px 16px;border-top:1px solid var(--line)}
+.ed-photo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ed-photo .ph{width:120px;height:90px;font-size:38px}
+.ed-photo .pb{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1;align-items:flex-start}
+.aiuto{font-size:15px;margin:6px 0 0;padding:9px 12px;border-radius:9px;background:rgba(180,137,124,.13)}
+.tipi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:520px){.tipi{grid-template-columns:1fr}}
+.tipi button{font:inherit;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;padding:12px 14px;cursor:pointer}
+.tipi button:hover{border-color:var(--rose)}
+.tipi b{display:block}.tipi span{font-size:15px;opacity:.75}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+details summary{cursor:pointer;font-weight:500}
+/* ---- anteprima: stesse regole del catalogo vero ---- */
+.pv{background:#fff;color:#1A1A1A;border-radius:12px;border:1px solid var(--line);padding:14px}
+.pv .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+@media(max-width:520px){.pv .grid{grid-template-columns:1fr 1fr;gap:10px}}
+.pv .g{border:1px solid #E0D4C8;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-size:14px}
+.pv .im{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#141210,#2a2318);display:flex;align-items:center;justify-content:center;color:#C9A25C;font-size:38px}
+.pv .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv .im em{position:absolute;z-index:1;left:8px;top:8px;background:rgba(12,12,12,.82);color:#E9D7A6;font:500 10px/1 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:99px}
+.pv .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pv .bd b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.pv .bd p{margin:0;flex:1;opacity:.8;overflow-wrap:anywhere}
+.pv .bd i{font-style:normal;font-weight:600;color:#8a6a2e}
+.pv-note{font-size:15px;opacity:.75;margin:8px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Carta punti e premi</h1>
+  <p class="lead">Qui decidi quanti <b>MyNailsPoint</b> guadagnano i clienti e quali premi trovano nel catalogo del sito.</p>
+  <div class="stato" id="stato"><i></i><span>Sto leggendo il sito…</span></div>
+
+  <div class="step"><h2><span class="num">1</span>Quanti punti si guadagnano</h2>
+    <div class="formula"><span>Ogni</span><input type="text" inputmode="decimal" id="fEuro" aria-label="Euro di spesa" maxlength="7"><span>€ di spesa</span><span class="pt"><span aria-hidden="true">=</span><input type="text" inputmode="numeric" id="fPunti" aria-label="Punti" maxlength="4"><span>punti</span></span></div>
+    <div class="quick" id="quick"></div>
+    <div class="es" id="es"></div>
+    <p class="hint" id="fNota"></p>
+  </div>
+
+  <div class="step"><h2><span class="num">2</span>I premi del catalogo</h2>
+    <p class="hint" style="margin-top:0">Tocca un premio per cambiarlo. Sul sito si vedono in ordine, da quello con meno punti a quello con più punti.</p>
+    <div id="premi"></div>
+    <button class="btn alt" id="add" type="button">+ Aggiungi un premio</button>
+    <div id="scelta" hidden>
+      <label style="margin-top:18px">Che premio vuoi aggiungere?</label>
+      <div class="tipi" id="tipi"></div>
+    </div>
+  </div>
+
+  <div class="step"><h2><span class="num">3</span>Come lo vedono i clienti</h2>
+    <div class="pv"><div class="grid" id="pv"></div></div>
+    <p class="pv-note" id="pvNote"></p>
+  </div>
+
+  <div class="step"><details id="avz"><summary>Altre regole (di solito vanno bene così)</summary>
+    <label class="inline"><input type="checkbox" id="r_scaglioni"><span>Contano solo gli importi completi<span class="hint" id="scEs"></span></span></label>
+    <label class="inline"><input type="checkbox" id="r_spedizione"><span>Conta anche la spedizione<span class="hint">Se è spento, i punti si calcolano sul totale del carrello senza le spese di spedizione.</span></span></label>
+    <label class="inline"><input type="checkbox" id="r_voce_menu"><span>Mostra la voce «Premi» nel menu del sito</span></label>
+    <label class="inline"><input type="checkbox" id="r_restituisci_scaduti"><span>Se un codice scade senza essere usato, restituisci i punti</span></label>
+    <div class="two">
+      <div><label for="r_giorni_maturazione">Giorni di attesa <span class="hint">dopo il pagamento</span></label><input type="text" inputmode="numeric" id="r_giorni_maturazione"><div class="hint">14 = il tempo per il reso. Così nessuno usa punti di un ordine che poi restituisce.</div></div>
+      <div><label for="r_scadenza_buoni_giorni">Validità dei codici <span class="hint">in giorni</span></label><input type="text" inputmode="numeric" id="r_scadenza_buoni_giorni"><div class="hint">Le carte regalo valgono sempre un anno.</div></div>
+      <div><label for="r_ordine_minimo">Spesa minima per avere punti <span class="hint">in €</span></label><input type="text" inputmode="decimal" id="r_ordine_minimo"><div class="hint">0 = nessun minimo.</div></div>
+      <div><label for="r_bonus_primo_ordine">Punti in regalo sul primo ordine</label><input type="text" inputmode="numeric" id="r_bonus_primo_ordine"><div class="hint">0 = nessun regalo.</div></div>
+      <div><label for="r_inattivita_mesi">I punti scadono dopo <span class="hint">mesi senza acquisti</span></label><input type="text" inputmode="numeric" id="r_inattivita_mesi"><div class="hint">0 = non scadono mai.</div></div>
+      <div><label for="r_recupero_dal">Conta gli ordini già completati dal</label><input type="date" id="r_recupero_dal"><div class="hint">Vale per chi ha un account. Annullati e rimborsati non contano.</div></div>
+    </div>
+    <h3 style="margin:22px 0 0">Punti moltiplicati per un periodo</h3>
+    <div class="two">
+      <div><label for="p_molt">Moltiplica i punti per</label><select id="p_molt"><option value="1">Nessuna promozione</option><option value="1.5">1,5 volte</option><option value="2">2 volte (punti doppi)</option><option value="3">3 volte (punti tripli)</option></select></div>
+      <div class="promo"><label for="p_testo">Scritta sul sito</label><input type="text" id="p_testo" maxlength="80" placeholder="es. Settimana dei punti doppi"></div>
+      <div class="promo"><label for="p_dal">Dal giorno</label><input type="date" id="p_dal"></div>
+      <div class="promo"><label for="p_al">Al giorno compreso</label><input type="date" id="p_al"></div>
+    </div>
+  </details></div>
+
+  <div class="step"><h2><span class="num">4</span>Pubblica</h2>
+    <label class="inline" style="margin-top:0"><input type="checkbox" id="attivo"><span><b>Mostra la carta punti a tutti sul sito</b><span class="hint" id="attivoNota"></span></span></label>
+    <div class="msg" id="msg"></div>
+    <button class="btn" id="publish" type="button" style="margin-top:16px">Pubblica sul sito</button>
+    <button class="btn alt" id="restore" type="button">Torna alla versione di prima</button>
+    <p class="hint">Se cambi la formula, i punti già guadagnati dai clienti restano come sono: quella nuova vale dagli ordini successivi. Prima di ogni modifica si salva da sola una copia.</p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="utenti.js"></script>
+<script src="sessione.js"></script>
+<script>if (MNP.guard()) MNP.renderBar(document.querySelector(".wrap"));</script>
+<script src="fedelta.js"></script>
+</body>
+</html>
